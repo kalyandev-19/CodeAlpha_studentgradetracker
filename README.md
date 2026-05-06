@@ -43,4 +43,8 @@ A modern **Student Grade Tracking System** with an interactive dashboard, built 
 
 ### Backend (Console Version)
 - Java
+<img width="1435" height="860" alt="Screenshot 2026-05-06 at 13 08 22" src="https://github.com/user-attachments/assets/fbec9a8e-99e1-4875-9203-75b0624956fe" />
+<img width="1435" height="860" alt="Screenshot 2026-05-06 at 13 08 15" src="https://github.com/user-attachments/assets/d154163a-6900-4b84-b791-6c313ad2c92e" />
+<img width="1435" height="860" alt="Screenshot 2026-05-06 at 13 08 07" src="https://github.com/user-attachments/assets/44c23c4a-e92e-4854-841d-b1fff9a01f2b" />
+
 
