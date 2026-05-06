@@ -1,4 +1,4 @@
-# 🎓 GradeTracker Pro
+# 🎓 GradeTracker
 
 A modern **Student Grade Tracking System** with an interactive dashboard, built using **HTML, CSS, and JavaScript**, along with a **Java console version**.
 
