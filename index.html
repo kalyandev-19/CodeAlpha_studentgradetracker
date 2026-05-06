@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Grade Tracker Pro</title>
+    <meta name="description" content="Advanced student grade tracking application with beautiful data visualization and analytics.">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-layout">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-icon">🎓</div>
+                <h2>GradeTracker Pro</h2>
+            </div>
+            <nav class="nav-menu">
+                <button class="nav-item active" data-target="dashboard">
+                    <span class="icon">📊</span> Dashboard
+                </button>
+                <button class="nav-item" data-target="add-student">
+                    <span class="icon">➕</span> Add Student
+                </button>
+                <button class="nav-item" data-target="full-report">
+                    <span class="icon">📋</span> Full Report
+                </button>
+                <button class="nav-item" data-target="top-performers">
+                    <span class="icon">🏆</span> Top Performers
+                </button>
+                <button class="nav-item" data-target="search-student">
+                    <span class="icon">🔍</span> Search
+                </button>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="version">Version 2.0.0</div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-header">
+                <h1 id="page-title">Dashboard</h1>
+                <div class="date-display" id="current-date"></div>
+            </header>
+
+            <div class="content-wrapper">
+                
+                <!-- View: Dashboard -->
+                <section id="dashboard" class="view-section active">
+                    <div class="stats-grid">
+                        <div class="stat-card glass-card">
+                            <div class="stat-icon blue">👥</div>
+                            <div class="stat-details">
+                                <p class="stat-label">Total Students</p>
+                                <h3 class="stat-value" id="stat-total-students">0</h3>
+                            </div>
+                        </div>
+                        <div class="stat-card glass-card">
+                            <div class="stat-icon purple">📈</div>
+                            <div class="stat-details">
+                                <p class="stat-label">Class Average</p>
+                                <h3 class="stat-value" id="stat-class-avg">0.0</h3>
+                            </div>
+                        </div>
+                        <div class="stat-card glass-card">
+                            <div class="stat-icon green">🥇</div>
+                            <div class="stat-details">
+                                <p class="stat-label">Top Performer</p>
+                                <h3 class="stat-value" id="stat-top-performer">-</h3>
+                            </div>
+                        </div>
+                        <div class="stat-card glass-card">
+                            <div class="stat-icon red">📉</div>
+                            <div class="stat-details">
+                                <p class="stat-label">Lowest Score</p>
+                                <h3 class="stat-value" id="stat-lowest-performer">-</h3>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-charts">
+                        <div class="chart-card glass-card">
+                            <h3>Grade Distribution</h3>
+                            <div class="distribution-bars">
+                                <div class="dist-row">
+                                    <span class="dist-label">A (90-100)</span>
+                                    <div class="dist-bar-track"><div class="dist-bar fill-a" id="bar-a" style="width: 0%"></div></div>
+                                    <span class="dist-count" id="count-a">0</span>
+                                </div>
+                                <div class="dist-row">
+                                    <span class="dist-label">B (80-89)</span>
+                                    <div class="dist-bar-track"><div class="dist-bar fill-b" id="bar-b" style="width: 0%"></div></div>
+                                    <span class="dist-count" id="count-b">0</span>
+                                </div>
+                                <div class="dist-row">
+                                    <span class="dist-label">C (70-79)</span>
+                                    <div class="dist-bar-track"><div class="dist-bar fill-c" id="bar-c" style="width: 0%"></div></div>
+                                    <span class="dist-count" id="count-c">0</span>
+                                </div>
+                                <div class="dist-row">
+                                    <span class="dist-label">D (60-69)</span>
+                                    <div class="dist-bar-track"><div class="dist-bar fill-d" id="bar-d" style="width: 0%"></div></div>
+                                    <span class="dist-count" id="count-d">0</span>
+                                </div>
+                                <div class="dist-row">
+                                    <span class="dist-label">F (< 60)</span>
+                                    <div class="dist-bar-track"><div class="dist-bar fill-f" id="bar-f" style="width: 0%"></div></div>
+                                    <span class="dist-count" id="count-f">0</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- View: Add Student -->
+                <section id="add-student" class="view-section">
+                    <div class="form-container glass-card">
+                        <h2>Register New Student</h2>
+                        <p class="subtitle">Enter the student's details and subject grades (0-100).</p>
+                        
+                        <form id="add-student-form">
+                            <div class="form-group row">
+                                <div class="input-field">
+                                    <label for="student-id">Student ID</label>
+                                    <input type="text" id="student-id" placeholder="e.g. S001" required>
+                                </div>
+                                <div class="input-field flex-2">
+                                    <label for="student-name">Full Name</label>
+                                    <input type="text" id="student-name" placeholder="John Doe" required>
+                                </div>
+                            </div>
+
+                            <h3 class="section-heading">Subject Grades</h3>
+                            <div class="grades-grid">
+                                <div class="input-field">
+                                    <label for="grade-math">Mathematics</label>
+                                    <input type="number" id="grade-math" min="0" max="100" step="0.1" required>
+                                </div>
+                                <div class="input-field">
+                                    <label for="grade-sci">Science</label>
+                                    <input type="number" id="grade-sci" min="0" max="100" step="0.1" required>
+                                </div>
+                                <div class="input-field">
+                                    <label for="grade-eng">English</label>
+                                    <input type="number" id="grade-eng" min="0" max="100" step="0.1" required>
+                                </div>
+                                <div class="input-field">
+                                    <label for="grade-his">History</label>
+                                    <input type="number" id="grade-his" min="0" max="100" step="0.1" required>
+                                </div>
+                                <div class="input-field">
+                                    <label for="grade-cs">Computer Science</label>
+                                    <input type="number" id="grade-cs" min="0" max="100" step="0.1" required>
+                                </div>
+                            </div>
+                            
+                            <div class="form-actions">
+                                <button type="reset" class="btn btn-secondary">Clear</button>
+                                <button type="submit" class="btn btn-primary">Add Student</button>
+                            </div>
+                        </form>
+                    </div>
+                </section>
+
+                <!-- View: Full Report -->
+                <section id="full-report" class="view-section">
+                    <div class="glass-card table-card">
+                        <div class="table-header">
+                            <h2>Class Summary Report</h2>
+                            <button class="btn btn-small" id="export-btn">📄 Export CSV</button>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="data-table" id="report-table">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Name</th>
+                                        <th>Math</th>
+                                        <th>Sci</th>
+                                        <th>Eng</th>
+                                        <th>His</th>
+                                        <th>CS</th>
+                                        <th>Avg</th>
+                                        <th>Grade</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <!-- Populated by JS -->
+                                </tbody>
+                            </table>
+                            <div id="empty-report" class="empty-state">
+                                <div class="empty-icon">📭</div>
+                                <p>No students recorded yet.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- View: Top Performers -->
+                <section id="top-performers" class="view-section">
+                    <div class="top-cards-container" id="top-performers-container">
+                        <!-- Populated by JS -->
+                    </div>
+                    <div id="empty-top" class="empty-state">
+                        <div class="empty-icon">📭</div>
+                        <p>No students recorded yet.</p>
+                    </div>
+                </section>
+
+                <!-- View: Search -->
+                <section id="search-student" class="view-section">
+                    <div class="search-container glass-card">
+                        <h2>Search Database</h2>
+                        <div class="search-box">
+                            <select id="search-type" class="search-select">
+                                <option value="name">By Name</option>
+                                <option value="id">By ID</option>
+                            </select>
+                            <input type="text" id="search-input" placeholder="Enter search query...">
+                            <button id="search-btn" class="btn btn-primary">Search</button>
+                        </div>
+                    </div>
+                    
+                    <div class="search-results glass-card mt-4" id="search-results-card" style="display: none;">
+                        <h3>Results</h3>
+                        <div class="table-responsive">
+                            <table class="data-table" id="search-table">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Name</th>
+                                        <th>Avg</th>
+                                        <th>Grade</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <!-- Populated by JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="toast" class="toast">
+        <span id="toast-message">Notification</span>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
